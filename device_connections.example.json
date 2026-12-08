@@ -1,0 +1,5 @@
+{
+  "VAN_001": "HostName=<hub>.azure-devices.net;DeviceId=VAN_001;SharedAccessKey=<key>",
+  "VAN_002": "HostName=<hub>.azure-devices.net;DeviceId=VAN_002;SharedAccessKey=<key>",
+  "...": "weiter bis VAN_040"
+}

@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "<Connection String eines Storage-Kontos, nur lokal>",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "IOTHUB_EH_NAME": "<Event-Hub-kompatibler Name>",
+    "IOTHUB_EH_CONN": "Endpoint=sb://<host>.servicebus.windows.net/;SharedAccessKeyName=service;SharedAccessKey=<key>;EntityPath=<name>",
+    "SQL_SERVER": "<server>.database.windows.net",
+    "SQL_DATABASE": "<datenbank>",
+    "SQL_USERNAME": "<benutzer>",
+    "SQL_PASSWORD": "<passwort>",
+    "SQL_DRIVER": "{ODBC Driver 18 for SQL Server}"
+  }
+}
