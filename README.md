@@ -47,7 +47,7 @@ Das Modell sagt die **verbleibende Fahrzeit** voraus.
 - Azure-Abonnement mit Rechten zum Anlegen von Ressourcen
 - Python **3.12** (Azure Functions unterstützt 3.14 nicht)
 - VS Code, Azure Functions Core Tools 4.x, Azure CLI
-- ODBC Driver ____ für SQL Server
+- ODBC Driver 18 für SQL Server
 - Power BI Desktop (Windows)
 - Alle Ressourcen in **einer Region** (bei uns Germany West Central) und **einer Resource Group**
 
@@ -64,8 +64,8 @@ Wer kein `uv` hat, nimmt `python -m venv .venv` und `pip install -r requirements
 | Ressource | Einstellung bei uns |
 |---|---|
 | Resource Group | `____` |
-| IoT Hub | **Basic**, ____ Einheit(en) |
-| Storage Account (Data Lake) | Hierarchical namespace **an**, LRS, Container `____` |
+| IoT Hub | **Basic**, 1 Einheit(en) |
+| Storage Account (Data Lake) | Hierarchical namespace **an**, LRS |
 | SQL Server + Datenbank | SQL-Authentifizierung, Tarif **Basic** |
 | Function App | **Flex Consumption**, Python **3.12**, Zone redundancy **aus**, eigenes neues Storage-Konto |
 
@@ -82,7 +82,7 @@ Die Function App bekommt ein **eigenes** Storage-Konto, getrennt vom Data Lake.
    Endpoint=sb://<host>.servicebus.windows.net/;SharedAccessKeyName=service;SharedAccessKey=<key>;EntityPath=<name>
    ```
    Jeder Eintrag darf **nur einmal** vorkommen.
-4. **Cold Path:** Unter *Message routing → Custom endpoints* einen Storage-Endpunkt auf den Data-Lake-Container anlegen (Format ____ [JSON oder Avro]). Dazu eine Route: Quelle *Device Telemetry Messages*, Abfrage `true`.
+4. **Cold Path:** Unter *Message routing → Custom endpoints* einen Storage-Endpunkt auf den Data-Lake-Container anlegen. Dazu eine Route: Quelle *Device Telemetry Messages*, Abfrage `true`.
 5. **Hot Path:** Eine **zweite** Route `to-builtin` anlegen: Endpoint `events`, Quelle *Device Telemetry Messages*, Abfrage `true`.
 
 > Sobald eine eigene Route existiert, bekommt der Built-in Endpoint nur noch Nachrichten, wenn er selbst Ziel einer Route ist. Ohne `to-builtin` kommt in der Function nichts an, obwohl der Simulator erfolgreich sendet.
@@ -123,7 +123,7 @@ Das Modell läuft nur mit den **gleichen Bibliotheksversionen** wie im Training:
    | `SQL_SERVER` | `<server>.database.windows.net` |
    | `SQL_DATABASE` | Datenbankname |
    | `SQL_USERNAME`, `SQL_PASSWORD` | SQL-Anmeldedaten |
-   | `SQL_DRIVER` | `{ODBC Driver ____ for SQL Server}` |
+   | `SQL_DRIVER` | `{ODBC Driver 18 for SQL Server}` |
 
    Die von Azure angelegten Einstellungen (`AzureWebJobsStorage` u. a.) nicht ändern. Bei Flex Consumption `FUNCTIONS_WORKER_RUNTIME` **nicht** setzen.
 
@@ -184,7 +184,7 @@ TRUNCATE TABLE vehicle_events;
    - Die Seitenaktualisierung (15 bis 30 s) haben wir nur in Power BI Desktop getestet. Veröffentlichen im Power BI Service haben wir nicht getestet.
    - Bei SQL Basic (5 DTU) nicht schneller aktualisieren.
 
-DAX-Formeln: siehe `docs/dax.md` [Datei anlegen, Inhalt aus Anhang D].
+DAX-Formeln: siehe `docs/dax.md` .
 
 ## 9. Abnahme-Checkliste
 
@@ -205,13 +205,13 @@ DAX-Formeln: siehe `docs/dax.md` [Datei anlegen, Inhalt aus Anhang D].
 |---|---|
 | Simulator sendet, am Built-in Endpoint kommt nichts an | Route `to-builtin` fehlt. Der Fallback greift nicht, sobald es andere Routen gibt |
 | `CBS Token authentication failed` | Schlüssel passt nicht zur Policy. Neue Zeichenfolge bauen |
-| `Connection string is either blank or malformed` | Einträge doppelt oder Zeilenumbruch in der Zeichenfolge |
+
 | `'%IOTHUB_EH_NAME%' does not resolve to a value` | App-Einstellung fehlt in Azure. `local.settings.json` wird nicht hochgeladen |
 | `invalid non-type annotation list[...]` | `typing.List[...]` statt `list[...]` verwenden |
 | `pip` findet `numpy 2.5.x` nicht | Falsches `pip` aus einer anderen Python-Version. Bei `uv`-Umgebungen `uv pip install` benutzen |
 | Function schreibt nichts in SQL | Firewall-Ausnahme *Allow Azure services* fehlt, oder der SQL-Treiber stimmt nicht |
 | `export` wirkt nicht | Variablen gelten nur im jeweiligen Terminal. In bash `export`, in PowerShell `$env:` |
-| Streudiagramm: "Entfernen Sie Werte ..." | X und Y zusammenfassen (Durchschnitt) |
+
 
 ## 11. Bekannte Grenzen
 
@@ -221,7 +221,6 @@ DAX-Formeln: siehe `docs/dax.md` [Datei anlegen, Inhalt aus Anhang D].
 - Event Hubs liefert mindestens einmal aus. Bei Wiederholung können Duplikate in `vehicle_events` entstehen. Die Views entfernen sie.
 - Das Modell ist 219 MB groß, das verlangsamt Deployment und Kaltstart.
 - Der Data Lake enthält viele kleine Dateien.
-- Zugangsdaten liegen als App-Einstellungen. Besser wären Managed Identity und Key Vault.
 
 ## 12. Kosten und Aufräumen
 
