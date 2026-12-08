@@ -205,7 +205,6 @@ DAX-Formeln: siehe `docs/dax.md` .
 |---|---|
 | Simulator sendet, am Built-in Endpoint kommt nichts an | Route `to-builtin` fehlt. Der Fallback greift nicht, sobald es andere Routen gibt |
 | `CBS Token authentication failed` | Schlüssel passt nicht zur Policy. Neue Zeichenfolge bauen |
-
 | `'%IOTHUB_EH_NAME%' does not resolve to a value` | App-Einstellung fehlt in Azure. `local.settings.json` wird nicht hochgeladen |
 | `invalid non-type annotation list[...]` | `typing.List[...]` statt `list[...]` verwenden |
 | `pip` findet `numpy 2.5.x` nicht | Falsches `pip` aus einer anderen Python-Version. Bei `uv`-Umgebungen `uv pip install` benutzen |
