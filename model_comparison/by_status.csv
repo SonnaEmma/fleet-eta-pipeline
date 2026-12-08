@@ -1,0 +1,5 @@
+status,n,Random Forest (Modell),A: geplante Restzeit,B: Reststrecke / 38 km/h,C: Reststrecke / aktuelle Geschw.
+driving,7867,1.849,8.557,5.362,3.379
+incident,435,2.449,10.584,5.94,40.526
+traffic_jam,436,2.169,11.943,6.667,18.876
+unexpected_stop,132,2.083,10.97,6.615,112.426

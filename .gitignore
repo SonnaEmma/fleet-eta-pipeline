@@ -1,0 +1,19 @@
+# Umgebungen und Caches
+.venv/
+.venv*/
+**/.venv/
+__pycache__/
+.python_packages/
+.vscode/
+
+# Geheimnisse
+local.settings.json
+device_connections.json
+env.sh
+
+# Erzeugte Daten (mit dem Befehl im Leitfaden reproduzierbar)
+fleet_eta_output/
+training_dataset/
+
+# Nur aktivieren, wenn das Modell über 100 MB groß ist
+*.joblib

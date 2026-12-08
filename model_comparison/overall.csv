@@ -1,0 +1,9 @@
+Auswertung,Methode,n,MAE_min,RMSE_min,R2,Bias_min
+alle Zeilen,Random Forest (Modell),9110,1.848,2.756,0.973,-0.164
+alle Zeilen,A: geplante Restzeit,9110,8.625,11.667,0.513,-8.61
+alle Zeilen,B: Reststrecke / 38 km/h,9110,5.329,7.861,0.779,-5.313
+alle Zeilen,C: Reststrecke / aktuelle Geschw.,9110,7.385,22.558,-0.822,2.832
+ohne 'arrived',Random Forest (Modell),8870,1.898,2.793,0.971,-0.169
+ohne 'arrived',A: geplante Restzeit,8870,8.858,11.824,0.488,-8.843
+ohne 'arrived',B: Reststrecke / 38 km/h,8870,5.473,7.967,0.767,-5.457
+ohne 'arrived',C: Reststrecke / aktuelle Geschw.,8870,7.585,22.861,-0.915,2.909
